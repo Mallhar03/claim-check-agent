@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.env
+
+# Context system — NEVER commit these
+CLAUDE.md
+.context/
+*.local.md
+
+# Data — large files stay local
+data/*.csv
+data/*.json
+data/*.parquet
+!data/.gitkeep
+!data/README.md
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.env
+
+# IDE
+.vscode/
+.idea/
+*.DS_Store
+
+# Secrets
+.env
+.env.*
+secrets/
+
+# Models — too large for git
+nlp/models/
+*.bin
+*.pt
+*.safetensors
