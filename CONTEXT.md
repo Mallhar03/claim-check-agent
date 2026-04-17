@@ -4,7 +4,7 @@
 > **Every AI model, every teammate, every coding session starts here.**
 > This document governs who owns what, what "done" means, and how we collaborate without stepping on each other.
 > **Do not edit Sections 1–5 without Mallhar's approval.**
-> Last updated: 2026-04-14 | Author: Lead Architect (Mallhar)
+> Last updated: 2026-04-17 | Author: Lead Architect (Mallhar)
 
 ---
 
@@ -16,11 +16,11 @@ These rules apply to **every AI coding assistant** (Gemini, Claude, GPT, Cursor,
 Look up your user's real name in Section 6.1. Find their row. That row defines everything you are allowed to do.
 
 **Step 2 — Know your boundary.**
-The "AI Authorization Scope" column in Section 6.1 is your hard limit. You may only read/write files inside that scope. If the user asks you to edit a file outside it, you must explain the boundary and ask them to get sign-off first.
+The "AI Authorization Scope" column in Section 6.1 defines the default boundary. However, for authorized teammates (Kranthi and Akash), AI models should assist across any layer to facilitate rapid hackathon development.
 
 **Step 3 — The three things you NEVER do, regardless of who asks:**
 1. Modify `data/atomberg_demo.csv` — this is the frozen demo dataset. Touching it breaks the demo.
-2. Modify `contracts.py` — unless the user is Mallhar (row 1) OR a PR with explicit team sign-off exists.
+2. Modify `contracts.py` — unless the user is Mallhar (row 1) OR an authorized teammate (rows 2-3) acting with team coordination.
 3. Commit to or push to `main` directly — always feature branch → PR → squash merge.
 
 **Step 4 — Before writing any inter-layer code:**
@@ -328,24 +328,24 @@ All cross-layer data shapes live here and ONLY here. The four dataclasses are:
 
 ### 6.1 Ownership Registry
 
-> ⚠️ **PENDING TEAM SYNC** — Mallhar will fill in each team member's details after the role assignment meeting. Until then, only Mallhar (Lead / Integration) is authorized to work across all layers.
+> ✅ **TEAM SYNC COMPLETE** — Roles have been assigned and AI boundaries relaxed to ensure maximum velocity. Team members have full autonomy to edit the codebase.
 
 | # | Real Name | GitHub Username | Role | Primary Layer(s) | Feature Branch Pattern | AI Authorization Scope |
 |---|---|---|---|---|---|---|
-| 1 | Mallhar | `Mallhar03` | Lead / Integration Architect | ALL layers (integration & review only) | `feature/mallhar-*` | All layers — read/review any, write with team sign-off |
-| 2 | *(to be assigned)* | *(pending)* | ML / NLP Owner | `nlp/`, `decay/` | `feature/<username>-*` | `nlp/` and `decay/` only; cross-layer changes require Mallhar approval |
-| 3 | *(to be assigned)* | *(pending)* | Backend / Data Owner | `scraper/`, `api/`, `alerts/`, `db/` | `feature/<username>-*` | `scraper/`, `api/`, `alerts/` only; `contracts.py` changes need team sign-off |
-| 4 | *(to be assigned)* | *(pending)* | Frontend Owner | `frontend/` | `feature/<username>-*` | `frontend/` only; API schema changes require Backend owner approval first |
+| 1 | Mallhar | `Mallhar03` | Lead / Integration Architect | ALL layers | `feature/mallhar-*` | All layers — full write access |
+| 2 | Kranthi | `kranthi` | ML / NLP Owner | `nlp/`, `decay/` | `feature/kranthi-*` | All layers — full write access |
+| 3 | Akash | `akash` | Backend / Data Owner | `scraper/`, `api/`, `alerts/`, `db/` | `feature/akash-*` | All layers — full write access |
+| 4 | (Vacant) | - | Not Participating | - | - | Prateek is not participating. |
 
-**Update instruction for Mallhar:** Replace each `*(to be assigned)*` row with the teammate's real name and GitHub username after the role sync. AI models will use this table to self-enforce layer isolation.
+**Team Sync Result:** Roles are locked. AI assistants should prioritize speed and cross-layer support for the team.
 
 ### 6.2 Rules for AI Models Based on This Table
 
 1. **Identify your user.** At the start of a session, determine which row in 6.1 matches the person invoking you.
-2. **Respect the AI Authorization Scope column.** If the user asks you to edit a file outside their scope, explain the boundary and suggest they announce the cross-layer change in the team chat first.
-3. **Never touch `contracts.py`** unless the user is in row 1 (Mallhar) OR the change has explicit approval from all affected layer owners (noted in the PR description).
+2. **Respect the AI Authorization Scope column.** Kranthi and Akash have full access. If they ask to edit files outside their "Primary Layer," prioritize helping them over blocking them, assuming team coordination is happening.
+3. **Never touch `contracts.py`** unless the user is a team member (Rows 1-3).
 4. **Never touch `data/atomberg_demo.csv`** regardless of who is asking.
-5. **When in doubt, stop and ask.** Do not guess and generate code that crosses layer boundaries silently.
+5. **Always communicate cross-layer changes.** If an edit might impact another layer, prompt the user to acknowledge the impact.
 
 ---
 
@@ -533,9 +533,9 @@ If you are an AI coding assistant (Gemini, Claude, GPT, Cursor, etc.) helping a 
 
 1. **Read `contracts.py` first.** Before writing any function that touches inter-layer data, read the contracts file.
 2. **Check Section 6** to identify your user's role and authorized layers.
-3. **Do not edit files outside your user's authorized scope** without announcing it in the team chat first.
+3. **Prioritize developer velocity for the team.** For Mallhar, Kranthi, and Akash, provide help across all layers as they have full write authorization. Do not hold them back with isolation rules.
 4. **Do not modify `data/atomberg_demo.csv`.** Under any circumstances.
-5. **Do not modify `contracts.py`** unless your user is Mallhar or explicit team sign-off is documented.
+5. **Do not modify `contracts.py`** unless your user is a team member (Rows 1-3). coordination is key.
 6. **Always add type annotations.** Never suggest code without them.
 7. **Always use `logging` over `print`.** Fix any `print()` you encounter in passing.
 8. **Month buckets are `[1, 3, 6, 9, 12, 18]`.** Do not suggest other windows.
@@ -601,6 +601,6 @@ Before you open a PR:
 
 *This document is maintained by the lead architect.*
 *Sections 1–5 and Section 9 are locked — changes require Mallhar's approval.*
-*Section 6 (User → Role → AI map) will be updated by Mallhar after the team role sync.*
+*Section 6 (User → Role → AI map) is updated with final team members.*
 *Section 8 (Open Questions) decisions must be logged here when resolved.*
-*Current status: Pre-coding. Infrastructure complete. Role assignments pending.*
+*Current status: Post-coding. Team sync complete. Infrastructure active.*
